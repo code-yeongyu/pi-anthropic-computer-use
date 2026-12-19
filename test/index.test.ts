@@ -227,8 +227,8 @@ describe("anthropic-computer-use extension", () => {
 
 	it("mouse_move malformed coordinate returns error without dispatching", async () => {
 		const ops = makeMockOps();
-		const coordinate = [Number.NaN, 1];
-		delete coordinate[1];
+		const coordinate = [Number.NaN];
+		coordinate.length = 2; // Leave the second slot empty, not explicitly undefined.
 
 		const result = await executeComputerAction({ action: "mouse_move", coordinate }, ops);
 

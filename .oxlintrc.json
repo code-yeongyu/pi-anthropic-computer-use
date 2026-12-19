@@ -1,16 +1,147 @@
 {
-	"plugins": [
-		"typescript",
-		"unicorn",
-		"oxc"
-	],
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"env": {
+		"node": true
+	},
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**"],
 	"categories": {
 		"correctness": "error"
 	},
 	"rules": {
+		"array-callback-return": "error",
+		"default-case-last": "error",
+		"eqeqeq": [
+			"error",
+			"always",
+			{
+				"null": "ignore"
+			}
+		],
+		"no-alert": "error",
+		"no-array-constructor": "error",
+		"no-buffer-constructor": "error",
+		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
+		"no-control-regex": "off",
+		"no-duplicate-imports": "error",
+		"no-else-return": "error",
+		"no-empty": [
+			"error",
+			{
+				"allowEmptyCatch": true
+			}
+		],
+		"no-empty-function": "error",
+		"no-extra-label": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-label-var": "error",
+		"no-labels": "error",
+		"no-lone-blocks": "error",
+		"no-multi-assign": "error",
+		"no-multi-str": "error",
+		"no-new-wrappers": "error",
+		"no-object-constructor": "error",
+		"no-octal": "error",
+		"no-octal-escape": "error",
+		"no-param-reassign": "error",
+		"no-proto": "error",
+		"no-prototype-builtins": "error",
+		"no-redeclare": "error",
+		"no-regex-spaces": "error",
+		"no-return-assign": ["error", "always"],
+		"no-self-compare": "error",
+		"no-sequences": [
+			"error",
+			{
+				"allowInParentheses": false
+			}
+		],
+		"no-template-curly-in-string": "error",
+		"no-throw-literal": "error",
+		"no-undef": "error",
+		"no-undef-init": "error",
+		"no-unexpected-multiline": "error",
+		"no-unmodified-loop-condition": "error",
+		"no-unneeded-ternary": "error",
+		"no-unreachable-loop": "error",
+		"no-unsafe-negation": [
+			"error",
+			{
+				"enforceForOrderingRelations": true
+			}
+		],
+		"no-unused-vars": [
+			"error",
+			{
+				"args": "all",
+				"argsIgnorePattern": "^_"
+			}
+		],
+		"no-useless-assignment": "error",
+		"no-useless-call": "error",
+		"no-useless-computed-key": "off",
+		"no-useless-concat": "error",
+		"no-useless-return": "error",
+		"no-var": "error",
+		"one-var": ["error", "never"],
+		"operator-assignment": "error",
+		"oxc/approx-constant": "error",
+		"oxc/no-accumulating-spread": "error",
 		"prefer-const": "error",
+		"prefer-exponentiation-operator": "error",
+		"prefer-rest-params": "error",
+		"prefer-template": "error",
+		"typescript/ban-ts-comment": [
+			"error",
+			{
+				"ts-expect-error": true
+			}
+		],
+		"typescript/ban-types": "error",
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/dot-notation": "off",
+		"typescript/no-empty-interface": "off",
+		"typescript/no-empty-object-type": [
+			"error",
+			{
+				"allowInterfaces": "always"
+			}
+		],
 		"typescript/no-explicit-any": "error",
+		"typescript/no-extraneous-class": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-inferrable-types": "error",
+		"typescript/no-invalid-void-type": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-namespace": "error",
 		"typescript/no-non-null-assertion": "error",
-		"typescript/consistent-type-imports": "error"
-	}
+		"typescript/no-require-imports": "error",
+		"typescript/no-unnecessary-type-assertion": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-useless-constructor": "error",
+		"typescript/prefer-enum-initializers": "error",
+		"typescript/prefer-for-of": "error",
+		"typescript/prefer-literal-enum-member": "error",
+		"typescript/prefer-optional-chain": "error",
+		"unicorn/no-array-for-each": "error",
+		"unicorn/no-unnecessary-array-flat-depth": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-node-protocol": "off",
+		"unicorn/prefer-number-properties": "error",
+		"unicorn/prefer-string-trim-start-end": "error",
+		"unicorn/throw-new-error": "error"
+	},
+	"overrides": [
+		{
+			"files": ["test/**/*.ts"],
+			"plugins": ["typescript", "unicorn", "oxc", "vitest"],
+			"rules": {
+				"vitest/no-disabled-tests": "error",
+				"vitest/no-focused-tests": "error"
+			}
+		}
+	]
 }
