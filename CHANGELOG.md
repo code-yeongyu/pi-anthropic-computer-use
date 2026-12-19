@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI uses Bun 1.4.4 (was 1.4.2).
+- CI and local checks use Bun 1.5.0's built-in lint and format commands and TypeScript 7.1.2.
+- Test against pi 1.10.0 and Vitest 5.1.2 without changing the extension's pi peer ranges.
+
+### Fixed
+
+- Declare `typebox` as a runtime dependency so the packaged extension can load without a hoisted copy from pi.
 
 ## [0.1.1] - 2026-09-24
 

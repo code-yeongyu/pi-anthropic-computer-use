@@ -60,11 +60,15 @@ pi -e /path/to/pi-anthropic-computer-use/src/index.ts
 
 ## Development
 
+Use Node.js 22.19+ on the 22.x line or Node.js 24.x (the CI matrix), and Bun 1.5.0.
+Both the npm and Bun workflows use Bun's built-in linter and formatter. Bun is not required at runtime.
+
 ```bash
-npm install
+npm ci
 npm test
 npm run typecheck
 npm run check
+npm pack --dry-run
 ```
 
 ## Origin
